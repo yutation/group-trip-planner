@@ -28,10 +28,14 @@ function pin(color: string, label = '') {
 
 function Fit({ points }: { points: [number, number][] }) {
   const map = useMap()
+  // Refit only when the set of points changes (not on every live re-render, which would undo the
+  // user's own panning), and without animation so a quick day switch can't be lost mid-zoom.
+  const key = points.map((p) => p.join(',')).join(';')
   useEffect(() => {
-    if (points.length === 1) map.setView(points[0], 12)
-    else if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [30, 30] })
-  }, [map, points])
+    const pts = key ? key.split(';').map((s) => s.split(',').map(Number) as [number, number]) : []
+    if (pts.length === 1) map.setView(pts[0], 12, { animate: false })
+    else if (pts.length > 1) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], animate: false })
+  }, [map, key])
   return null
 }
 

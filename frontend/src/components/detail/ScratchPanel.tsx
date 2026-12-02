@@ -52,10 +52,12 @@ export function ScratchPanel({ draft, canEdit }: { draft: Scratch; canEdit: bool
           <Button variant="primary" className="w-full" busy={busy === 'move'} onClick={() => void promote(false)}>
             <ArrowRightToLine className="size-4" />Move to itinerary
           </Button>
-          <div className="flex gap-2">
-            <Button size="sm" className="flex-1" busy={busy === 'copy'} onClick={() => void promote(true)}><CopyPlus className="size-3.5" />Copy to itinerary, keep draft</Button>
-            <Button size="sm" onClick={() => void duplicateScratch(draft)}><Copy className="size-3.5" />Duplicate</Button>
-            <Button size="sm" variant="ghost" className="text-danger" onClick={() => void deleteScratch(draft)}><Trash2 className="size-3.5" />Delete</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" className="flex-1 min-w-max" busy={busy === 'copy'} onClick={() => void promote(true)}><CopyPlus className="size-3.5" />Copy to itinerary, keep draft</Button>
+            <div className="flex gap-2 ml-auto">
+              <Button size="sm" onClick={() => void duplicateScratch(draft)}><Copy className="size-3.5" />Duplicate</Button>
+              <Button size="sm" variant="ghost" className="text-danger" onClick={() => void deleteScratch(draft)}><Trash2 className="size-3.5" />Delete</Button>
+            </div>
           </div>
           {!draft.activity_id && <p className="text-xs text-muted">This note becomes a new idea when you move it.</p>}
         </section>
@@ -78,12 +80,12 @@ export function ScratchPanel({ draft, canEdit }: { draft: Scratch; canEdit: bool
           </Select>
         )}</Field>
         {!f.activity_id && <Field label="Note title">{(id) => <Input id={id} disabled={!canEdit} maxLength={200} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />}</Field>}
-        <div className="grid grid-cols-3 gap-2">
-          <Field label="Day">{(id) => (
-            <Select id={id} disabled={!canEdit} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })}>
-              {idx.dates.map((d) => <option key={d} value={d}>{fmtDate(d)}</option>)}
-            </Select>
-          )}</Field>
+        <Field label="Day">{(id) => (
+          <Select id={id} disabled={!canEdit} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })}>
+            {idx.dates.map((d) => <option key={d} value={d}>{fmtDate(d)}</option>)}
+          </Select>
+        )}</Field>
+        <div className="grid grid-cols-2 gap-2">
           <Field label="Start">{(id) => <Input id={id} type="time" step={900} disabled={!canEdit} value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} />}</Field>
           <Field label="End">{(id) => <Input id={id} type="time" step={900} disabled={!canEdit} value={f.end} onChange={(e) => setF({ ...f, end: e.target.value })} />}</Field>
         </div>

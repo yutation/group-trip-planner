@@ -10,7 +10,44 @@ It ships with one sample trip, **Boston Thanksgiving 2026**. That trip is only d
 
 There's also a **Scratchpad** tab: a shared free-form calendar for drafting plans (drag to create, move or resize; overlaps allowed) before moving them into the itinerary.
 
-Screenshots and a tour: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md). Design trade-offs: [DECISIONS.md](DECISIONS.md).
+![Planning board: ideas on the left, days in the middle, trip overview, weather and warnings on the right, three people online](docs/screenshots/02-board.png)
+
+### Plan together, live
+
+Everyone in the trip sees changes within about a second. Here Alice drags an idea into Wednesday evening, and it appears in Bob's browser:
+
+![Alice drags "North End food walk" into Wednesday evening and it appears in Bob's browser](docs/screenshots/live-sync.gif)
+
+### Sketch first on the Scratchpad
+
+Drag across empty time to add a draft, drag it to another day, and stretch it by its edge. Drafts can overlap, and nothing touches the real plan until someone clicks **Move to itinerary**.
+
+![Creating a draft on Friday, moving it to Saturday and making it longer](docs/screenshots/scratchpad.gif)
+
+### More screens
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/screenshots/04-slot-suggestions.png"><img src="docs/screenshots/04-slot-suggestions.png" alt="Ranked suggestions for a time slot"></a><br><b>Suggestions for a slot</b>, ranked by weather, interest, distance and priority, each with reasons</td>
+    <td width="50%"><a href="docs/screenshots/03-scratchpad.png"><img src="docs/screenshots/03-scratchpad.png" alt="Scratchpad with overlapping drafts"></a><br><b>Scratchpad</b>: overlapping drafts over a faint copy of the real plan, with a fit check</td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/05-activity-detail.png"><img src="docs/screenshots/05-activity-detail.png" alt="Activity details"></a><br><b>Activity details</b>: opening hours and how sure we are of them, group votes, comments, where it fits</td>
+    <td><a href="docs/screenshots/06-map.png"><img src="docs/screenshots/06-map.png" alt="Map of one day's plan"></a><br><b>Map</b>: one day's plan as numbered pins, or every idea at once</td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/07-day.png"><img src="docs/screenshots/07-day.png" alt="Day timeline"></a><br><b>Day view</b>: a calendar timeline with slots and weather</td>
+    <td><a href="docs/screenshots/08-rules.png"><img src="docs/screenshots/08-rules.png" alt="Rules and preferences"></a><br><b>Rules</b>: hard rules that block and soft preferences that only rank</td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/10-print.png"><img src="docs/screenshots/10-print.png" alt="Printable itinerary"></a><br><b>Print / PDF</b>: a clean day-by-day itinerary</td>
+    <td><a href="docs/screenshots/01-trips.png"><img src="docs/screenshots/01-trips.png" alt="Trips page"></a><br><b>Trips</b>: any city or timezone; import, export and duplicate</td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/09-mobile.png" width="300" alt="Phone itinerary view"><br><b>On a phone</b>: a read-first itinerary for use during the trip</p>
+
+Full tour: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md). Design trade-offs: [DECISIONS.md](DECISIONS.md).
 
 ## Layout
 
@@ -134,6 +171,8 @@ cd backend && ../conda-env/bin/python -m pytest       # 56 tests: engine, API ac
 cd frontend && npm test                               # Vitest + React Testing Library
 ./scripts/e2e.sh                                      # Playwright in system Chrome against a throwaway instance
 ```
+
+To regenerate the screenshots and GIFs in `docs/screenshots`, run `./scripts/screenshots.sh`. It needs Chrome, internet access for live weather and map tiles, and a `python3` with Pillow.
 
 The end-to-end suite uses three or more browser contexts. It covers invites, drag and drop syncing across browsers, live comments, catching up after a dropped WebSocket, a forced edit conflict resolved through the conflict dialog, the Sunday local-only override, the Thanksgiving hours warning, the cloudy weather setting, the phone layout and the print view. It needs Google Chrome; to use Playwright's bundled browser instead, set `E2E_BROWSER_CHANNEL=chromium` after running `npx playwright install chromium`.
 
