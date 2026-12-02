@@ -1,0 +1,21 @@
+# Conda environment for the travel planner: backend, frontend build tool (Node) and reverse proxy (Caddy).
+#   conda env create -f environment.yml -p ./conda-env
+#   conda env update -f environment.yml -p ./conda-env --prune
+# An exact, fully pinned list for this platform is in conda-linux-64.lock (see README).
+name: travel-planner
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - fastapi=0.164
+  - uvicorn=0.53
+  - websockets=17
+  - sqlalchemy=2.1
+  - alembic=1.20
+  - pydantic=2.14
+  - pydantic-settings=2.16
+  - httpx=0.28
+  - pytest=9.1
+  - caddy=2.11
+  - nodejs=22

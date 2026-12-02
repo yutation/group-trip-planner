@@ -1,0 +1,183 @@
+{
+  "format": "travel-planner-trip",
+  "version": 1,
+  "trip": {
+    "name": "Kyoto Autumn Weekend (example)",
+    "description": "Example trip in another country and timezone.",
+    "start_date": "2027-04-02",
+    "end_date": "2027-04-04",
+    "timezone": "Asia/Tokyo",
+    "base_name": "Kyoto, Japan",
+    "base_lat": 35.0116,
+    "base_lon": 135.7681,
+    "travel_modes": [
+      "walk",
+      "train"
+    ],
+    "settings": {
+      "pace": "relaxed",
+      "currency": "JPY",
+      "car_available": false,
+      "transit_plan_confirmed": true,
+      "holidays": []
+    }
+  },
+  "places": [
+    {
+      "key": "k-fushimi",
+      "name": "Fushimi Inari Shrine",
+      "address": "Kyoto",
+      "lat": 34.9671,
+      "lon": 135.7727,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "k-arashiyama",
+      "name": "Arashiyama",
+      "address": "Kyoto",
+      "lat": 35.0094,
+      "lon": 135.6668,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "k-nara",
+      "name": "Nara Park",
+      "address": "Nara",
+      "lat": 34.6851,
+      "lon": 135.843,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    }
+  ],
+  "activities": [
+    {
+      "key": "k-a1",
+      "title": "Fushimi Inari hike",
+      "place": "k-fushimi",
+      "tags": [
+        "environment:outdoor",
+        "distance:local",
+        "category:history",
+        "category:nature"
+      ],
+      "duration_min_minutes": 120,
+      "duration_max_minutes": 180,
+      "priority": "must_do",
+      "provenance": "user_assumption",
+      "hours_policy": "not_applicable",
+      "hours": [],
+      "source_notes": "Planning candidate. Durations and tags are estimates (user assumption).",
+      "activity_type": "sightseeing",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "k-a2",
+      "title": "Arashiyama bamboo grove",
+      "place": "k-arashiyama",
+      "tags": [
+        "environment:outdoor",
+        "distance:nearby",
+        "category:nature"
+      ],
+      "duration_min_minutes": 120,
+      "duration_max_minutes": 240,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Planning candidate. Durations and tags are estimates (user assumption).",
+      "activity_type": "sightseeing",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "k-a3",
+      "title": "Nara day trip",
+      "place": "k-nara",
+      "tags": [
+        "environment:mixed",
+        "distance:daytrip",
+        "category:history"
+      ],
+      "duration_min_minutes": 300,
+      "duration_max_minutes": 480,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Planning candidate. Durations and tags are estimates (user assumption).",
+      "activity_type": "sightseeing",
+      "description": "",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    }
+  ],
+  "slots": [
+    {
+      "key": "k-s2-morning",
+      "date": "2027-04-02",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "name": "Morning",
+      "kind": "morning",
+      "notes": ""
+    },
+    {
+      "key": "k-s2-afternoon",
+      "date": "2027-04-02",
+      "start_time": "13:00",
+      "end_time": "17:30",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": ""
+    },
+    {
+      "key": "k-s3-morning",
+      "date": "2027-04-03",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "name": "Morning",
+      "kind": "morning",
+      "notes": ""
+    },
+    {
+      "key": "k-s3-afternoon",
+      "date": "2027-04-03",
+      "start_time": "13:00",
+      "end_time": "17:30",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": ""
+    },
+    {
+      "key": "k-s4-morning",
+      "date": "2027-04-04",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "name": "Morning",
+      "kind": "morning",
+      "notes": ""
+    },
+    {
+      "key": "k-s4-afternoon",
+      "date": "2027-04-04",
+      "start_time": "13:00",
+      "end_time": "17:30",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": ""
+    }
+  ],
+  "constraints": [],
+  "itinerary": []
+}

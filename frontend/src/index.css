@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+/* Semantic color tokens. Light by default, dark when the OS prefers it. */
+@theme {
+  --color-canvas: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-raised: #fbfaf8;
+  --color-ink: #1c1b19;
+  --color-muted: #6b6862;
+  --color-faint: #9a968e;
+  --color-line: #e4e1db;
+  --color-line-strong: #cfcac1;
+  --color-accent: #0f766e;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #e0f2ef;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warn: #a15c07;
+  --color-warn-soft: #fdf3e1;
+  --color-good: #18794e;
+  --color-good-soft: #e7f5ee;
+  --color-info-soft: #eef1f5;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #141413;
+    --color-surface: #1c1c1a;
+    --color-raised: #22221f;
+    --color-ink: #ecebe7;
+    --color-muted: #a7a39b;
+    --color-faint: #7c7870;
+    --color-line: #2f2e2b;
+    --color-line-strong: #45433e;
+    --color-accent: #2dd4bf;
+    --color-accent-ink: #062b27;
+    --color-accent-soft: #123a35;
+    --color-danger: #f97066;
+    --color-danger-soft: #3b1714;
+    --color-warn: #fbbf24;
+    --color-warn-soft: #3a2a0c;
+    --color-good: #4ade80;
+    --color-good-soft: #10301f;
+    --color-info-soft: #25272b;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-raised);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}

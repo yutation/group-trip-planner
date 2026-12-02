@@ -1,0 +1,21 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+deploy/Caddyfile.generated
+*.sqlite3
+*.sqlite3-*
+conda-env/
+var/
+
+# Local-only files, not part of the planner
+/test_server.py
+/.test_server_token
+/test/
+/travel_planner_build_prompt.md
+/2027_Thanksgiving/

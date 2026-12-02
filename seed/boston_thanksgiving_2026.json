@@ -1,0 +1,1039 @@
+{
+  "format": "travel-planner-trip",
+  "version": 1,
+  "trip": {
+    "name": "Boston Thanksgiving 2026",
+    "description": "Thanksgiving with friends in Boston: a short local walk, cooking at home, then museums or shopping, a day trip, and local sightseeing before heading home.",
+    "start_date": "2026-11-25",
+    "end_date": "2026-11-29",
+    "timezone": "America/New_York",
+    "base_name": "Boston, Massachusetts, USA",
+    "base_lat": 42.3601,
+    "base_lon": -71.0589,
+    "travel_modes": [
+      "walk",
+      "transit"
+    ],
+    "settings": {
+      "daily_start": "08:00",
+      "daily_end": "22:00",
+      "arrival": {
+        "date": "2026-11-25",
+        "time": null,
+        "time_unknown": true,
+        "note": "Afternoon; exact time not set"
+      },
+      "departure": {
+        "date": "2026-11-29",
+        "time": null,
+        "time_unknown": true,
+        "note": "Evening; exact time not set"
+      },
+      "pace": "moderate",
+      "buffer_minutes": 30,
+      "weights": {
+        "weather": 0.3,
+        "interest": 0.25,
+        "distance": 0.2,
+        "priority": 0.15,
+        "schedule": 0.1
+      },
+      "weather_provider": "open-meteo",
+      "holidays": [
+        {
+          "date": "2026-11-26",
+          "name": "Thanksgiving Day"
+        }
+      ],
+      "car_available": null,
+      "transit_plan_confirmed": null,
+      "currency": "USD"
+    }
+  },
+  "tags": [
+    {
+      "dimension": "custom",
+      "value": "photography",
+      "label": "Photography",
+      "color": "purple"
+    },
+    {
+      "dimension": "custom",
+      "value": "campus",
+      "label": "Campus",
+      "color": "red"
+    },
+    {
+      "dimension": "custom",
+      "value": "architecture",
+      "label": "Architecture",
+      "color": "amber"
+    },
+    {
+      "dimension": "custom",
+      "value": "holiday",
+      "label": "Holiday",
+      "color": "rose"
+    },
+    {
+      "dimension": "custom",
+      "value": "skyline",
+      "label": "Skyline",
+      "color": "sky"
+    },
+    {
+      "dimension": "custom",
+      "value": "coast",
+      "label": "Coast",
+      "color": "cyan"
+    }
+  ],
+  "places": [
+    {
+      "key": "p-common",
+      "name": "Boston Common & Public Garden",
+      "address": "Boston, MA",
+      "lat": 42.355,
+      "lon": -71.0656,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-beacon",
+      "name": "Beacon Hill / Acorn Street",
+      "address": "Beacon Hill, Boston, MA",
+      "lat": 42.3577,
+      "lon": -71.07,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-freedom",
+      "name": "Freedom Trail (starts at Boston Common)",
+      "address": "Boston, MA",
+      "lat": 42.3554,
+      "lon": -71.0638,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-northend",
+      "name": "North End",
+      "address": "North End, Boston, MA",
+      "lat": 42.3647,
+      "lon": -71.0542,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-mfa",
+      "name": "Museum of Fine Arts, Boston",
+      "address": "Huntington Ave, Boston, MA",
+      "lat": 42.3394,
+      "lon": -71.094,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-gardner",
+      "name": "Isabella Stewart Gardner Museum",
+      "address": "Fenway, Boston, MA",
+      "lat": 42.3382,
+      "lon": -71.0991,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-bpl",
+      "name": "Boston Public Library (Copley Square)",
+      "address": "Copley Square, Boston, MA",
+      "lat": 42.3493,
+      "lon": -71.0782,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-harvard",
+      "name": "Harvard Square",
+      "address": "Cambridge, MA",
+      "lat": 42.3736,
+      "lon": -71.119,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-mit",
+      "name": "MIT campus",
+      "address": "Cambridge, MA",
+      "lat": 42.3601,
+      "lon": -71.0942,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-newbury",
+      "name": "Newbury Street / Prudential Center",
+      "address": "Back Bay, Boston, MA",
+      "lat": 42.35,
+      "lon": -71.0805,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-seaport",
+      "name": "Seaport (Snowport seasonal market area)",
+      "address": "Seaport, Boston, MA",
+      "lat": 42.3505,
+      "lon": -71.045,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-view",
+      "name": "View Boston (Prudential Tower)",
+      "address": "Back Bay, Boston, MA",
+      "lat": 42.3471,
+      "lon": -71.0825,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-newport",
+      "name": "Newport, Rhode Island",
+      "address": "Newport, RI",
+      "lat": 41.4901,
+      "lon": -71.3128,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-rockport",
+      "name": "Rockport, Massachusetts",
+      "address": "Rockport, MA",
+      "lat": 42.6556,
+      "lon": -70.6203,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-salem",
+      "name": "Salem, Massachusetts",
+      "address": "Salem, MA",
+      "lat": 42.5195,
+      "lon": -70.8967,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-walden",
+      "name": "Walden Pond & Concord",
+      "address": "Concord, MA",
+      "lat": 42.4407,
+      "lon": -71.336,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-plymouth",
+      "name": "Plymouth, Massachusetts",
+      "address": "Plymouth, MA",
+      "lat": 41.9584,
+      "lon": -70.6673,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-merrimack",
+      "name": "Merrimack Premium Outlets",
+      "address": "Merrimack, NH",
+      "lat": 42.859,
+      "lon": -71.493,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    },
+    {
+      "key": "p-pheasant",
+      "name": "Pheasant Lane Mall",
+      "address": "Nashua, NH",
+      "lat": 42.7006,
+      "lon": -71.438,
+      "coord_precision": "approximate",
+      "links": [],
+      "notes": "Coordinates are approximate (user assumption)."
+    }
+  ],
+  "activities": [
+    {
+      "key": "a-common",
+      "title": "Boston Common / Public Garden walk",
+      "place": "p-common",
+      "tags": [
+        "environment:outdoor",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:nature",
+        "category:sightseeing"
+      ],
+      "duration_min_minutes": 45,
+      "duration_max_minutes": 90,
+      "priority": "preferred",
+      "provenance": "user_assumption",
+      "hours_policy": "not_applicable",
+      "hours": [],
+      "source_notes": "Public park; no opening hours assumed (user assumption).",
+      "activity_type": "walk",
+      "description": "Short city walk through the Common and the Public Garden.",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-beacon",
+      "title": "Beacon Hill / Acorn Street",
+      "place": "p-beacon",
+      "tags": [
+        "environment:outdoor",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:neighborhood",
+        "custom:photography"
+      ],
+      "duration_min_minutes": 60,
+      "duration_max_minutes": 120,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "not_applicable",
+      "hours": [],
+      "source_notes": "Public streets; no opening hours assumed (user assumption).",
+      "activity_type": "walk",
+      "description": "Historic neighborhood streets; good for photos.",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-freedom",
+      "title": "Freedom Trail",
+      "place": "p-freedom",
+      "tags": [
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:history"
+      ],
+      "duration_min_minutes": 180,
+      "duration_max_minutes": 240,
+      "priority": "preferred",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "The trail is outdoors; some indoor sites along it may have holiday exceptions \u2014 check individual sites.",
+      "activity_type": "walk",
+      "description": "Walk the marked trail past historic sites.",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-northend",
+      "title": "North End food walk",
+      "place": "p-northend",
+      "tags": [
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:food",
+        "category:neighborhood"
+      ],
+      "duration_min_minutes": 60,
+      "duration_max_minutes": 120,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Planning candidate. Durations and tags are estimates (user assumption).",
+      "activity_type": "food",
+      "description": "Wander the North End and eat.",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-mfa",
+      "title": "Museum of Fine Arts Boston (MFA)",
+      "place": "p-mfa",
+      "tags": [
+        "environment:indoor",
+        "distance:local",
+        "weather_suitability:any_weather",
+        "category:art"
+      ],
+      "duration_min_minutes": 120,
+      "duration_max_minutes": 240,
+      "priority": "preferred",
+      "provenance": "user_assumption",
+      "hours_policy": "scheduled",
+      "hours": [
+        {
+          "kind": "exception",
+          "date": "2026-11-26",
+          "closed": true,
+          "label": "Thanksgiving Day",
+          "verification_status": "needs_verification",
+          "source_url": "",
+          "notes": "Seeded as a likely Thanksgiving closure. Not verified \u2014 check the museum's site."
+        }
+      ],
+      "source_notes": "Weekly hours not entered (unknown). Thanksgiving closure needs verification.",
+      "activity_type": "museum",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-gardner",
+      "title": "Isabella Stewart Gardner Museum",
+      "place": "p-gardner",
+      "tags": [
+        "environment:indoor",
+        "distance:local",
+        "weather_suitability:any_weather",
+        "category:art",
+        "custom:architecture"
+      ],
+      "duration_min_minutes": 90,
+      "duration_max_minutes": 150,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Hours unknown. Holiday hours need verification.",
+      "activity_type": "museum",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-bpl",
+      "title": "Boston Public Library / Copley Square",
+      "place": "p-bpl",
+      "tags": [
+        "environment:indoor",
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:any_weather",
+        "category:sightseeing",
+        "custom:architecture"
+      ],
+      "duration_min_minutes": 60,
+      "duration_max_minutes": 120,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Hours unknown. Holiday hours need verification.",
+      "activity_type": "sightseeing",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-harvard",
+      "title": "Harvard Square / Harvard campus (exterior)",
+      "place": "p-harvard",
+      "tags": [
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:neighborhood",
+        "custom:campus"
+      ],
+      "duration_min_minutes": 120,
+      "duration_max_minutes": 180,
+      "priority": "preferred",
+      "provenance": "user_assumption",
+      "hours_policy": "not_applicable",
+      "hours": [],
+      "source_notes": "Exterior walk; public areas, no opening hours assumed (user assumption).",
+      "activity_type": "walk",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-mit",
+      "title": "MIT / Cambridge walk",
+      "place": "p-mit",
+      "tags": [
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:sightseeing",
+        "custom:campus",
+        "custom:architecture"
+      ],
+      "duration_min_minutes": 120,
+      "duration_max_minutes": 180,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "not_applicable",
+      "hours": [],
+      "source_notes": "Exterior walk; public areas, no opening hours assumed (user assumption).",
+      "activity_type": "walk",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-newbury",
+      "title": "Newbury Street / Prudential shopping",
+      "place": "p-newbury",
+      "tags": [
+        "environment:mixed",
+        "environment:indoor",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:shopping"
+      ],
+      "duration_min_minutes": 120,
+      "duration_max_minutes": 180,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Store hours unknown; Thanksgiving and Black Friday hours must be checked.",
+      "activity_type": "shopping",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-snowport",
+      "title": "Seaport / Snowport seasonal market",
+      "place": "p-seaport",
+      "tags": [
+        "environment:outdoor",
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:light_rain_ok",
+        "category:food",
+        "category:shopping",
+        "custom:holiday"
+      ],
+      "duration_min_minutes": 60,
+      "duration_max_minutes": 120,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Seasonal event: dates and hours to verify.",
+      "activity_type": "shopping",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-view",
+      "title": "View Boston observation deck",
+      "place": "p-view",
+      "tags": [
+        "environment:indoor",
+        "environment:mixed",
+        "distance:local",
+        "weather_suitability:dry_only",
+        "category:sightseeing",
+        "custom:skyline"
+      ],
+      "duration_min_minutes": 60,
+      "duration_max_minutes": 90,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Indoors, but the view depends on visibility \u2014 marked dry-weather-only for planning. Hours unknown.",
+      "activity_type": "sightseeing",
+      "description": "",
+      "requirements": [],
+      "status": "candidate"
+    },
+    {
+      "key": "a-newport",
+      "title": "Newport, Rhode Island day trip",
+      "place": "p-newport",
+      "tags": [
+        "environment:mixed",
+        "environment:outdoor",
+        "distance:daytrip",
+        "weather_suitability:light_rain_ok",
+        "category:nature",
+        "category:history",
+        "custom:coast"
+      ],
+      "duration_min_minutes": 420,
+      "duration_max_minutes": 600,
+      "priority": "preferred",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan. Events and attraction hours to verify. Group's preferred day trip.",
+      "activity_type": "day_trip",
+      "description": "Coastal scenery, Cliff Walk, mansions.",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-rockport",
+      "title": "Rockport day trip",
+      "place": "p-rockport",
+      "tags": [
+        "environment:outdoor",
+        "environment:mixed",
+        "distance:daytrip",
+        "weather_suitability:light_rain_ok",
+        "category:sightseeing",
+        "custom:coast",
+        "custom:photography"
+      ],
+      "duration_min_minutes": 300,
+      "duration_max_minutes": 480,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan.",
+      "activity_type": "day_trip",
+      "description": "Coastal village and photography.",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-salem",
+      "title": "Salem day trip",
+      "place": "p-salem",
+      "tags": [
+        "environment:mixed",
+        "distance:nearby",
+        "distance:daytrip",
+        "weather_suitability:light_rain_ok",
+        "category:history",
+        "category:neighborhood"
+      ],
+      "duration_min_minutes": 240,
+      "duration_max_minutes": 360,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan. Attraction hours to verify.",
+      "activity_type": "day_trip",
+      "description": "Historic town.",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-walden",
+      "title": "Walden Pond + Concord",
+      "place": "p-walden",
+      "tags": [
+        "environment:outdoor",
+        "distance:nearby",
+        "weather_suitability:dry_only",
+        "category:nature",
+        "category:history"
+      ],
+      "duration_min_minutes": 180,
+      "duration_max_minutes": 300,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan. Park access hours unknown.",
+      "activity_type": "day_trip",
+      "description": "Lake walk and the town of Concord.",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-plymouth",
+      "title": "Plymouth day trip",
+      "place": "p-plymouth",
+      "tags": [
+        "environment:mixed",
+        "environment:outdoor",
+        "distance:daytrip",
+        "weather_suitability:light_rain_ok",
+        "category:history",
+        "custom:coast"
+      ],
+      "duration_min_minutes": 300,
+      "duration_max_minutes": 420,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan. Attraction holiday hours to verify.",
+      "activity_type": "day_trip",
+      "description": "",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-merrimack",
+      "title": "Merrimack Premium Outlets (NH tax-free shopping)",
+      "place": "p-merrimack",
+      "tags": [
+        "environment:mixed",
+        "distance:daytrip",
+        "weather_suitability:light_rain_ok",
+        "category:shopping"
+      ],
+      "duration_min_minutes": 300,
+      "duration_max_minutes": 480,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "scheduled",
+      "hours": [
+        {
+          "kind": "exception",
+          "date": "2026-11-26",
+          "closed": true,
+          "label": "Thanksgiving Day",
+          "verification_status": "needs_verification",
+          "source_url": "",
+          "notes": "Commonly closed on Thanksgiving Day. Not verified \u2014 check before planning."
+        }
+      ],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan. Weekly and Black Friday hours not entered (unknown).",
+      "activity_type": "shopping",
+      "description": "",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-pheasant",
+      "title": "Pheasant Lane Mall, Nashua NH",
+      "place": "p-pheasant",
+      "tags": [
+        "environment:indoor",
+        "distance:nearby",
+        "distance:daytrip",
+        "weather_suitability:any_weather",
+        "category:shopping"
+      ],
+      "duration_min_minutes": 240,
+      "duration_max_minutes": 360,
+      "priority": "optional",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Duration includes travel (estimate). Car availability is unconfirmed \u2014 needs a car or transit plan. Holiday hours to verify.",
+      "activity_type": "shopping",
+      "description": "",
+      "requirements": [
+        "car_or_transit_plan"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a-grocery",
+      "title": "Thanksgiving grocery run",
+      "place": null,
+      "tags": [
+        "environment:indoor",
+        "distance:local",
+        "weather_suitability:any_weather",
+        "category:errand",
+        "category:shopping"
+      ],
+      "duration_min_minutes": 60,
+      "duration_max_minutes": 120,
+      "priority": "must_do",
+      "provenance": "user_assumption",
+      "hours_policy": "unknown",
+      "hours": [],
+      "source_notes": "Store not chosen yet; timing depends on arrival time (unknown).",
+      "activity_type": "errand",
+      "description": "Shop for the Thanksgiving meal after arriving.",
+      "requirements": [],
+      "status": "planned"
+    },
+    {
+      "key": "a-gathering",
+      "title": "Thanksgiving meal / home gathering",
+      "place": null,
+      "tags": [
+        "environment:indoor",
+        "distance:local",
+        "weather_suitability:any_weather",
+        "category:social",
+        "category:food"
+      ],
+      "duration_min_minutes": 300,
+      "duration_max_minutes": 480,
+      "priority": "must_do",
+      "provenance": "user_assumption",
+      "hours_policy": "not_applicable",
+      "hours": [],
+      "source_notes": "No location or exact time supplied.",
+      "activity_type": "gathering",
+      "description": "Cook and celebrate at home. Locked in principle; exact times flexible.",
+      "requirements": [],
+      "status": "locked"
+    }
+  ],
+  "slots": [
+    {
+      "key": "s-25-aft",
+      "date": "2026-11-25",
+      "start_time": "13:00",
+      "end_time": "18:00",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": "Arrival in the afternoon \u2014 exact time not set."
+    },
+    {
+      "key": "s-25-eve",
+      "date": "2026-11-25",
+      "start_time": "18:30",
+      "end_time": "21:30",
+      "name": "Evening",
+      "kind": "evening",
+      "notes": ""
+    },
+    {
+      "key": "s-26-am",
+      "date": "2026-11-26",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "name": "Morning",
+      "kind": "morning",
+      "notes": "Short local walk."
+    },
+    {
+      "key": "s-26-aft",
+      "date": "2026-11-26",
+      "start_time": "13:00",
+      "end_time": "17:30",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": "Cooking and gathering at home."
+    },
+    {
+      "key": "s-26-eve",
+      "date": "2026-11-26",
+      "start_time": "17:30",
+      "end_time": "22:00",
+      "name": "Evening",
+      "kind": "evening",
+      "notes": "Thanksgiving gathering."
+    },
+    {
+      "key": "s-27-am",
+      "date": "2026-11-27",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "name": "Morning",
+      "kind": "morning",
+      "notes": "Museum day or NH shopping \u2014 pick one."
+    },
+    {
+      "key": "s-27-aft",
+      "date": "2026-11-27",
+      "start_time": "12:30",
+      "end_time": "17:30",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": ""
+    },
+    {
+      "key": "s-27-eve",
+      "date": "2026-11-27",
+      "start_time": "18:30",
+      "end_time": "21:30",
+      "name": "Evening",
+      "kind": "evening",
+      "notes": ""
+    },
+    {
+      "key": "s-28-day",
+      "date": "2026-11-28",
+      "start_time": "08:00",
+      "end_time": "19:00",
+      "name": "Full day",
+      "kind": "full_day",
+      "notes": "Best forecast window so far \u2014 good for a day trip."
+    },
+    {
+      "key": "s-28-eve",
+      "date": "2026-11-28",
+      "start_time": "19:30",
+      "end_time": "22:00",
+      "name": "Evening",
+      "kind": "evening",
+      "notes": ""
+    },
+    {
+      "key": "s-29-am",
+      "date": "2026-11-29",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "name": "Morning",
+      "kind": "morning",
+      "notes": "Boston-local sightseeing.",
+      "weather_override": "cloudy",
+      "weather_override_note": "Group's preferred planning assumption; the forecast may disagree."
+    },
+    {
+      "key": "s-29-aft",
+      "date": "2026-11-29",
+      "start_time": "12:30",
+      "end_time": "16:00",
+      "name": "Afternoon",
+      "kind": "afternoon",
+      "notes": "Keep a buffer before departure.",
+      "weather_override": "cloudy",
+      "weather_override_note": "Group's preferred planning assumption; the forecast may disagree."
+    },
+    {
+      "key": "s-29-dep",
+      "date": "2026-11-29",
+      "start_time": "16:30",
+      "end_time": "21:00",
+      "name": "Departure",
+      "kind": "evening",
+      "notes": "Departure in the evening \u2014 exact time not set. Locked so nothing is scheduled here by accident.",
+      "is_locked": true
+    }
+  ],
+  "constraints": [
+    {
+      "scope": "date",
+      "scope_date": "2026-11-26",
+      "kind": "distance_class_in",
+      "strength": "hard",
+      "value": [
+        "local"
+      ],
+      "provenance": "user_assumption",
+      "note": "Thanksgiving: near-city only"
+    },
+    {
+      "scope": "date",
+      "scope_date": "2026-11-27",
+      "kind": "indoor_preferred",
+      "strength": "soft",
+      "value": null,
+      "provenance": "user_assumption",
+      "note": "Rain possible"
+    },
+    {
+      "scope": "date",
+      "scope_date": "2026-11-28",
+      "kind": "distance_class_in",
+      "strength": "soft",
+      "value": [
+        "daytrip",
+        "nearby"
+      ],
+      "provenance": "user_assumption",
+      "note": "Favor a farther day trip"
+    },
+    {
+      "scope": "date",
+      "scope_date": "2026-11-28",
+      "kind": "outdoor_preferred",
+      "strength": "soft",
+      "value": null,
+      "provenance": "user_assumption",
+      "note": "Best forecast window so far"
+    },
+    {
+      "scope": "date",
+      "scope_date": "2026-11-29",
+      "kind": "distance_class_in",
+      "strength": "hard",
+      "value": [
+        "local"
+      ],
+      "provenance": "user_assumption",
+      "note": "Departure day: Boston-local only"
+    },
+    {
+      "scope": "date",
+      "scope_date": "2026-11-29",
+      "kind": "must_finish_by",
+      "strength": "hard",
+      "value": {
+        "time": null,
+        "buffer_minutes": 180
+      },
+      "provenance": "user_assumption",
+      "note": "Departure Nov 29 evening; exact time not set"
+    },
+    {
+      "scope": "activity",
+      "activity": "a-gathering",
+      "kind": "fixed_commitment",
+      "strength": "hard",
+      "value": null,
+      "provenance": "user_assumption",
+      "note": "Thanksgiving gathering \u2014 locked in principle, times flexible"
+    }
+  ],
+  "itinerary": [
+    {
+      "activity": "a-grocery",
+      "slot": "s-25-aft",
+      "local_date": "2026-11-25",
+      "start_time": "15:30",
+      "end_time": "17:00",
+      "time_flexible": true,
+      "notes": "Placeholder time \u2014 depends on arrival."
+    },
+    {
+      "activity": "a-common",
+      "slot": "s-26-am",
+      "local_date": "2026-11-26",
+      "start_time": "10:00",
+      "end_time": "11:15",
+      "time_flexible": true,
+      "notes": "Or swap for a Harvard Square walk."
+    },
+    {
+      "activity": "a-gathering",
+      "slot": "s-26-aft",
+      "local_date": "2026-11-26",
+      "start_time": "14:00",
+      "end_time": "21:00",
+      "time_flexible": true,
+      "locked": true,
+      "notes": "Locked in principle; exact times flexible."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Caddy config for the travel planner. ./scripts/start.sh renders this template into
+# var/run/travel-planner-caddy.Caddyfile using TP_* settings from .env, then runs Caddy as an
+# app-owned process that ./scripts/stop.sh shuts down again. Don't edit the rendered copy.
+{
+	admin off
+	persist_config off
+	storage file_system @@CADDY_DATA@@
+	@@AUTO_HTTPS@@
+}
+
+@@SITE_ADDRESS@@ {
+	encode zstd gzip
+
+	log {
+		output file @@LOG_DIR@@/caddy-access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+		format json
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		# Send only our origin to other sites (OpenStreetMap tiles require a Referer); never paths like invite links.
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# API and WebSocket go to the FastAPI backend, which only listens on localhost.
+	handle /api/* {
+		reverse_proxy @@BACKEND@@
+	}
+	handle /ws/* {
+		reverse_proxy @@BACKEND@@
+	}
+
+	# Built React app (single-page app routing falls back to index.html).
+	handle {
+		root * @@DIST@@
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@html not path /assets/*
+		header @html Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
