@@ -6,9 +6,15 @@
 	persist_config off
 	storage file_system @@CADDY_DATA@@
 	@@AUTO_HTTPS@@
+	servers {
+		# Behind another reverse proxy on this host (e.g. a system Caddy), keep the real client IP:
+		# accept X-Forwarded-For only from loopback peers, so outside clients can't spoof it.
+		trusted_proxies static 127.0.0.1/32 ::1/128
+	}
 }
 
 @@SITE_ADDRESS@@ {
+	@@BIND@@
 	encode zstd gzip
 
 	log {

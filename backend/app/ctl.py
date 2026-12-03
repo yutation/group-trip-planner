@@ -63,9 +63,11 @@ def running(name: str) -> int | None:
 
 
 def _port_in_use(host: str, port: int) -> bool:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    host = host.strip("[]")
+    host = host if host not in ("", "0.0.0.0", "::") else "127.0.0.1"
+    with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET, socket.SOCK_STREAM) as s:
         s.settimeout(0.5)
-        return s.connect_ex((host if host not in ("", "0.0.0.0") else "127.0.0.1", port)) == 0
+        return s.connect_ex((host, port)) == 0
 
 
 def _http_ok(url: str, timeout: float = 2.0) -> bool:
@@ -96,6 +98,38 @@ def _site_port(address: str) -> tuple[str, int, bool]:
         is_ip = False
     plain = scheme_http or host in ("", "localhost") or is_ip
     return host or "127.0.0.1", int(port) if port else (80 if plain else 443), plain
+
+
+def _bind_ip(address: str) -> str | None:
+    """The IP literal a plain site address names ('127.0.0.1:8000' -> '127.0.0.1'), else None.
+
+    Caddy treats the host part of a site address as a Host-header matcher, not a listen address:
+    'http://127.0.0.1:8000' listens on every interface and only routes requests whose Host is
+    127.0.0.1. So for an IP we render 'http://:<port>' plus 'bind <ip>' instead: listen on that IP
+    only and accept any Host (behind a reverse proxy the Host is the public hostname).
+    """
+    import ipaddress
+
+    _, _, plain = _site_port(address)
+    rest = address.strip().split("//")[-1].rstrip("/")
+    host, _, port = rest.rpartition(":")
+    if not port.isdigit():
+        host = rest
+    if not plain or not host:  # ':8000' means every interface: no bind
+        return None
+    try:
+        return str(ipaddress.ip_address(host.strip("[]")))
+    except ValueError:
+        return None
+
+
+def _local_base(address: str) -> str:
+    """Base URL for probing our own Caddy locally (the bind IP when there is one)."""
+    _, port, _ = _site_port(address)
+    ip = _bind_ip(address)
+    if ip in (None, "0.0.0.0", "::"):
+        ip = "127.0.0.1"
+    return f"http://{f'[{ip}]' if ':' in ip else ip}:{port}"
 
 
 def _tail(path: Path, n: int = 25) -> str:
@@ -145,11 +179,18 @@ def _terminate(name: str, timeout: float = 10.0) -> bool:
 
 def render_caddyfile() -> Path:
     s = get_settings()
-    _, _, plain = _site_port(s.site_address)
+    _, port, plain = _site_port(s.site_address)
+    ip = _bind_ip(s.site_address)
+    if ip:
+        site = f"http://:{port}"  # see _bind_ip: listen on the IP via `bind`, accept any Host
+    elif plain and "://" not in s.site_address:
+        site = f"http://{s.site_address}"  # Caddy assumes HTTPS for a bare non-80 port
+    else:
+        site = s.site_address
     text = TEMPLATE.read_text()
     values = {
-        # Caddy assumes HTTPS for a bare address on a non-80 port, so spell out http:// when plain.
-        "@@SITE_ADDRESS@@": s.site_address if (not plain or "://" in s.site_address) else f"http://{s.site_address}",
+        "@@SITE_ADDRESS@@": site,
+        "@@BIND@@": f"bind {ip}" if ip else "",
         "@@BACKEND@@": f"{s.backend_host}:{s.backend_port}",
         "@@DIST@@": str(DIST),
         "@@LOG_DIR@@": str(s.log_dir),
@@ -209,11 +250,11 @@ def start() -> int:
             return 1
         print(f"backend  started (pid {pid}) on {s.backend_host}:{s.backend_port} (localhost only)")
 
-    host, port, plain = _site_port(s.site_address)
+    _, port, plain = _site_port(s.site_address)
     if running("caddy"):
         print(f"caddy    already running (pid {running('caddy')})")
     else:
-        if _port_in_use(host if plain else "127.0.0.1", port):
+        if _port_in_use((_bind_ip(s.site_address) or "127.0.0.1") if plain else "127.0.0.1", port):
             print(f"Port {port} is already in use by another program. Change TP_SITE_ADDRESS in .env, "
                   f"or stop that program. (The planner backend is running; run ./scripts/stop.sh to stop it.)")
             return 1
@@ -221,7 +262,7 @@ def start() -> int:
         cmd = [_caddy_bin(), "run", "--config", str(caddyfile), "--adapter", "caddyfile"]
         cenv = {**env, "XDG_DATA_HOME": str(s.data_dir / "caddy"), "XDG_CONFIG_HOME": str(s.data_dir / "caddy")}
         pid = _spawn("caddy", cmd, REPO_ROOT, cenv, s.log_dir / "caddy.log")
-        probe = f"http://127.0.0.1:{port}/api/health" if plain else None
+        probe = f"{_local_base(s.site_address)}/api/health" if plain else None
         ok = False
         for _ in range(50):
             ok = _http_ok(probe, 1) if probe else _port_in_use("127.0.0.1", port)
@@ -265,7 +306,7 @@ def stop() -> int:
 
 def status() -> int:
     s = get_settings()
-    host, port, plain = _site_port(s.site_address)
+    _, port, plain = _site_port(s.site_address)
     states = {}
     for name in reversed(COMPONENTS):
         pid = running(name)
@@ -275,7 +316,7 @@ def status() -> int:
         ok = _http_ok(f"http://{s.backend_host}:{s.backend_port}/api/health")
         print(f"health   backend {'ok' if ok else 'NOT responding'}")
     if states["caddy"] and plain:
-        ok = _http_ok(f"http://127.0.0.1:{port}/api/health")
+        ok = _http_ok(f"{_local_base(s.site_address)}/api/health")
         print(f"health   via caddy {'ok' if ok else 'NOT responding'} ({s.site_address})")
     if all(states.values()):
         print(f"url      {s.public_url}")

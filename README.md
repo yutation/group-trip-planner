@@ -99,7 +99,7 @@ Prerequisites: [Miniforge](https://github.com/conda-forge/miniforge) (or any Con
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TP_SITE_ADDRESS` | `:8000` | What Caddy serves: `:8000` (HTTP on all interfaces), `192.168.1.20:8000` (LAN only), or `planner.example.com` (automatic HTTPS) |
+| `TP_SITE_ADDRESS` | `:8000` | What Caddy serves: `:8000` (HTTP on all interfaces), an IP and port such as `192.168.1.20:8000` or `127.0.0.1:8000` (HTTP on that address only), or `planner.example.com` (automatic HTTPS) |
 | `TP_PUBLIC_URL` | `http://localhost:8000` | URL people open; used in invite links |
 | `TP_COOKIE_SECURE` | `false` | Set to `true` when served over HTTPS |
 | `TP_DATA_DIR` | `./var` | Database, backups, logs and PID files |
@@ -111,13 +111,15 @@ FastAPI only ever listens on localhost. Caddy is the only public entry point and
 
 **HTTPS.** Plain HTTP sends passwords and session cookies unencrypted, so use it only on trusted networks or for short tests. For real use, point a domain at the host and set `TP_SITE_ADDRESS=planner.example.com`, `TP_PUBLIC_URL=https://planner.example.com` and `TP_COOKIE_SECURE=true`. Caddy then gets certificates automatically. It needs ports 80 and 443, so grant the binary permission once: `sudo setcap cap_net_bind_service=+ep conda-env/bin/caddy`.
 
-**If the host already runs Caddy for other sites,** leave that Caddy alone. Run this app's Caddy on a local port (`TP_SITE_ADDRESS=127.0.0.1:8001`, `TP_PUBLIC_URL=https://planner.example.com`) and add one route to the shared Caddyfile:
+**If the host already runs Caddy (or another reverse proxy) for other sites,** leave it alone and put the planner behind it. Run this app's Caddy on loopback only (`TP_SITE_ADDRESS=127.0.0.1:8001`, `TP_PUBLIC_URL=https://planner.example.com`, `TP_COOKIE_SECURE=true`) and add one route to the shared Caddyfile:
 
 ```
 planner.example.com {
 	reverse_proxy 127.0.0.1:8001
 }
 ```
+
+With an IP address, the app's Caddy listens on that address only and accepts any `Host`, so the proxied hostname is routed normally. It trusts `X-Forwarded-For` only from loopback, so rate limits and the access log see real client addresses, not `127.0.0.1`. The shared proxy terminates HTTPS; the planner never needs ports 80 or 443.
 
 When the planner is stopped, nothing listens on 8001, so the shared Caddy returns 502 and serves no planner UI. To remove the planner, delete that block and reload the shared Caddy. Never stop the shared Caddy for this.
 
@@ -167,7 +169,7 @@ OpenAPI docs are at `/api/docs` while the app runs.
 ## Tests
 
 ```bash
-cd backend && ../conda-env/bin/python -m pytest       # 56 tests: engine, API acceptance, WebSocket, scratchpad, migrations, process control
+cd backend && ../conda-env/bin/python -m pytest       # 72 tests: engine, API acceptance, WebSocket, scratchpad, migrations, process control, Caddyfile rendering
 cd frontend && npm test                               # Vitest + React Testing Library
 ./scripts/e2e.sh                                      # Playwright in system Chrome against a throwaway instance
 ```
